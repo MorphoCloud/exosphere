@@ -18,8 +18,12 @@
     dest: '/etc/turbovncserver-security.conf'
     mode: '0644'
 
+# +f: the GPU device files are open to every local user (mode 0666, the NVIDIA
+# driver's default). With -f only the vglusers group can open them, so a
+# container running as a non-root user cannot use the GPU, even with --gpus all
+# (MorphoCloudWorkflow #499). Instances have one user; -s stays.
 - name: 'vglserver configured'
-  shell: 'vglserver_config -config -s -f +t'
+  shell: 'vglserver_config -config -s +f +t'
 
 - name: 'exouser added to vglusers user group'
   user:
